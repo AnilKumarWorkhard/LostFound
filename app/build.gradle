@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    // UPGRADE compileSdk and targetSdk to a modern version
+    compileSdkVersion 34
+
+    defaultConfig {
+        applicationId "com.android.lostandfound"
+        minSdkVersion 23
+        targetSdkVersion 34 // It's best practice to match this with compileSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // This is the single, corrected compileOptions block
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // The buildToolsVersion is generally not needed with modern AGP, but we'll keep it for now.
+    buildToolsVersion '30.0.2'
+
+    // It's recommended to use namespace with modern AGP
+    namespace 'com.android.lostandfound'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    // UPGRADE dependencies to more recent, stable versions
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // UPGRADE Firebase dependencies
+    implementation 'com.google.firebase:firebase-database:21.0.0'
+    implementation 'com.google.firebase:firebase-auth:23.0.0'
+}
